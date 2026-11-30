@@ -1,0 +1,1771 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "OriginDrop Open API",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "https://api-test.origindrop.io"
+  } ],
+  "paths" : {
+    "/openapi/v1/account" : {
+      "get" : {
+        "operationId" : "getAccount",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseOpenApiAccountResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Get the current account and balance",
+        "tags" : [ "Open API Account" ]
+      }
+    },
+    "/openapi/v1/orders" : {
+      "get" : {
+        "description" : "Lists your saved orders for the specified store, including after it disconnects. Use each order's id to estimate or place a supply order. Page indices start at zero.",
+        "operationId" : "list_3",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "storeId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        }, {
+          "in" : "query",
+          "name" : "indexOfPage",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "countInPage",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 10
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ListResponseOpenApiOrderView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "List synced orders for one store",
+        "tags" : [ "Open API Orders" ]
+      }
+    },
+    "/openapi/v1/orders/{id}" : {
+      "get" : {
+        "description" : "Pass the OriginDrop id and storeId for your synced Shopify order. Saved orders remain available after the store disconnects.",
+        "operationId" : "get_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "storeId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseOpenApiOrderView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Get a synced order",
+        "tags" : [ "Open API Orders" ]
+      }
+    },
+    "/openapi/v1/orders/{orderId}/supply-orders" : {
+      "post" : {
+        "description" : "Includes lines linked to a supplier product and variant, including existing Shopify products. Retry with the same OriginDrop orderId to resume payment or retrieve the completed supply order.",
+        "operationId" : "placeOrder",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "orderId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseOpenApiSupplyOrderView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Place and pay for a synced order with balance",
+        "tags" : [ "Open API Supply Orders" ]
+      }
+    },
+    "/openapi/v1/orders/{orderId}/supply-orders/estimate" : {
+      "post" : {
+        "description" : "Pass the order's id from GET /openapi/v1/orders as orderId. Uses the saved destination and remaining quantities of lines linked to a supplier product and variant.",
+        "operationId" : "estimateOrder",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "orderId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseSupplyOrderEstimateResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Estimate eligible lines of a synced order",
+        "tags" : [ "Open API Supply Orders" ]
+      }
+    },
+    "/openapi/v1/stores" : {
+      "get" : {
+        "operationId" : "list_2",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ListResponseOpenApiStoreResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "List stores connected to the current account",
+        "tags" : [ "Open API Stores" ]
+      }
+    },
+    "/openapi/v1/supplier-products" : {
+      "get" : {
+        "operationId" : "list_1",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "storeId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "brand",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "source",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "GENERAL", "DAISO" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "fastShipping",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "states",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "ACTIVE", "OUT_OF_STOCK" ]
+            },
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "productType",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "STANDARD", "SELLER_PACKAGE", "EVENT", "SUPPLIER_PACKAGE" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "sort",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "sortDirection",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "indexOfPage",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "countInPage",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ListResponseSupplierProductView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "List supplier products",
+        "tags" : [ "Open API Supplier Products" ]
+      }
+    },
+    "/openapi/v1/supplier-products/changes" : {
+      "get" : {
+        "description" : "Returns visible products changed in [data.from, data.to), ordered by product ID. ADDED marks a newly published product. Prices and stocks are current at read time. Every response echoes the requested start in data.from. Use the server-generated data.to as from on the next call.",
+        "operationId" : "changes",
+        "parameters" : [ {
+          "description" : "Inclusive ISO 8601 start within the last 30 days, up to millisecond precision",
+          "example" : "2026-11-24T00:00:00Z",
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Inclusive ISO 8601 start within the last 30 days, up to millisecond precision",
+            "example" : "2026-11-24T00:00:00Z"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseOpenApiSupplierProductChangesResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "List newly added supplier products and changes to cost price or availability",
+        "tags" : [ "Open API Supplier Products" ]
+      }
+    },
+    "/openapi/v1/supplier-products/publish" : {
+      "post" : {
+        "description" : "Use storeId from GET /openapi/v1/stores. Returns the bulk job ID and the number of products queued. Publication runs asynchronously.",
+        "operationId" : "publish",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OpenApiSupplierProductPublishRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseBulkJobCreateResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Queue supplier products for import and publication to a connected store",
+        "tags" : [ "Open API Supplier Products" ]
+      }
+    },
+    "/openapi/v1/supplier-products/{id}" : {
+      "get" : {
+        "operationId" : "get_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "storeId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseSupplierProductView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Get a supplier product by ID",
+        "tags" : [ "Open API Supplier Products" ]
+      }
+    },
+    "/openapi/v1/supply-orders" : {
+      "get" : {
+        "description" : "Lists this account's supply orders across all channels, newest first. Drafts are excluded from both results and totalSize. Use orderId to find all supply orders linked to an OriginDrop order.",
+        "operationId" : "list",
+        "parameters" : [ {
+          "description" : "OriginDrop order ID",
+          "example" : "order-123",
+          "in" : "query",
+          "name" : "orderId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "description" : "OriginDrop order ID",
+            "example" : "order-123"
+          }
+        }, {
+          "description" : "OriginDrop store ID",
+          "example" : "store-123",
+          "in" : "query",
+          "name" : "storeId",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "description" : "OriginDrop store ID",
+            "example" : "store-123"
+          }
+        }, {
+          "description" : "Supply order status. Drafts are always excluded.",
+          "example" : "SHIPPED",
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "description" : "Supply order status. Drafts are always excluded.",
+            "enum" : [ "DRAFT", "PENDING", "ACCEPTED", "REJECTED", "SHIPPED", "CANCELED" ],
+            "example" : "SHIPPED"
+          }
+        }, {
+          "in" : "query",
+          "name" : "indexOfPage",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "countInPage",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        }, {
+          "description" : "Filter by whether the supply order has an OriginDrop order ID. Omit to list both types.",
+          "in" : "query",
+          "name" : "type",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "description" : "Filter by whether the supply order has an OriginDrop order ID. Omit to list both types.",
+            "enum" : [ "DIRECT", "ORDER_LINKED" ]
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ListResponseOpenApiSupplyOrderView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "List placed supply orders",
+        "tags" : [ "Open API Supply Orders" ]
+      },
+      "post" : {
+        "description" : "Use a new key for each purchase. After a timeout or balance top-up, retry with the same key. Changes to the items, shipping address or store return 409. Retries keep the original memo.",
+        "operationId" : "placeDirect",
+        "parameters" : [ {
+          "example" : "purchase-2026-001",
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OpenApiDirectSupplyOrderRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseOpenApiSupplyOrderView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Place and pay for a direct supply order with balance",
+        "tags" : [ "Open API Supply Orders" ]
+      }
+    },
+    "/openapi/v1/supply-orders/estimate" : {
+      "post" : {
+        "description" : "Use the same items and shipping address as direct checkout. An estimate does not reserve inventory or prices.",
+        "operationId" : "estimateDirect",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OpenApiDirectSupplyOrderRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseSupplyOrderEstimateResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Estimate a direct supply order",
+        "tags" : [ "Open API Supply Orders" ]
+      }
+    },
+    "/openapi/v1/supply-orders/{supplyOrderId}" : {
+      "get" : {
+        "description" : "Use the id returned by checkout to retrieve current status, tracking and the linked OriginDrop orderId.",
+        "operationId" : "get",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "supplyOrderId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SingleResponseOpenApiSupplyOrderView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Track a placed supply order",
+        "tags" : [ "Open API Supply Orders" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "BulkJobCreateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "bulkJobId" : {
+            "type" : "string"
+          },
+          "totalCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ConvertCurrencyBigDecimal" : {
+        "type" : "object",
+        "properties" : {
+          "oriCurrency" : {
+            "type" : "string",
+            "enum" : [ "KRW", "USD", "CNY", "JPY", "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "COP", "CRC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GNF", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF", "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JEP", "JMD", "JOD", "KES", "KGS", "KHR", "KID", "KMF", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS", "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "UYU", "UZS", "VED", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF", "XXX", "YER", "ZAR", "ZMW" ]
+          },
+          "oriData" : {
+            "type" : "number"
+          },
+          "transMap" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "number"
+            }
+          }
+        }
+      },
+      "EtaDays" : {
+        "type" : "object",
+        "properties" : {
+          "max" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "min" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ImageObj" : {
+        "type" : "object",
+        "properties" : {
+          "shopifyImageId" : {
+            "type" : "string"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ListResponseOpenApiOrderView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "list" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiOrderView"
+            }
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "token" : {
+            "type" : "string"
+          },
+          "totalSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ListResponseOpenApiStoreResponse" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "list" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiStoreResponse"
+            }
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "token" : {
+            "type" : "string"
+          },
+          "totalSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ListResponseOpenApiSupplyOrderView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "list" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiSupplyOrderView"
+            }
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "token" : {
+            "type" : "string"
+          },
+          "totalSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ListResponseSupplierProductView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "list" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplierProductView"
+            }
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "token" : {
+            "type" : "string"
+          },
+          "totalSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "OpenApiAccountResponse" : {
+        "type" : "object",
+        "properties" : {
+          "balance" : {
+            "type" : "number"
+          },
+          "createdAt" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Account creation time in milliseconds since the Unix epoch."
+          },
+          "currency" : {
+            "type" : "string",
+            "enum" : [ "KRW", "USD", "CNY", "JPY", "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "COP", "CRC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GNF", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF", "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JEP", "JMD", "JOD", "KES", "KGS", "KHR", "KID", "KMF", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS", "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "UYU", "UZS", "VED", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF", "XXX", "YER", "ZAR", "ZMW" ]
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "userId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "OpenApiDirectSupplyOrderRequest" : {
+        "type" : "object",
+        "example" : {
+          "items" : [ {
+            "supplierProductId" : "product-123",
+            "variantId" : "variant-1",
+            "quantity" : 2
+          } ],
+          "shippingAddress" : {
+            "firstName" : "Alex",
+            "lastName" : "Kim",
+            "address1" : "123 Main St",
+            "city" : "Seattle",
+            "province" : "WA",
+            "countryCode" : "US",
+            "zip" : "98101",
+            "phone" : "+12065550100"
+          }
+        },
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiSupplyItem"
+            },
+            "maxItems" : 50,
+            "minItems" : 0
+          },
+          "memo" : {
+            "type" : "string"
+          },
+          "shippingAddress" : {
+            "$ref" : "#/components/schemas/SupplyShippingAddressRequest"
+          },
+          "storeId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "OpenApiOrderView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : "OriginDrop order ID used to estimate or place a supply order."
+          },
+          "orderedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "shopifyOrderId" : {
+            "type" : "string",
+            "description" : "Original order ID assigned by Shopify."
+          },
+          "shopifyOrderName" : {
+            "type" : "string",
+            "description" : "Order name displayed in Shopify.",
+            "example" : "#101"
+          },
+          "storeId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "OpenApiPlacedItem" : {
+        "type" : "object",
+        "properties" : {
+          "lineItemId" : {
+            "type" : "string"
+          },
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "supplierProductId" : {
+            "type" : "string"
+          },
+          "variantId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "OpenApiStoreResponse" : {
+        "type" : "object",
+        "properties" : {
+          "domain" : {
+            "type" : "string"
+          },
+          "storeId" : {
+            "type" : "string",
+            "description" : "OriginDrop ID for this connected store."
+          },
+          "storeType" : {
+            "type" : "string",
+            "enum" : [ "SHOPIFY" ]
+          }
+        }
+      },
+      "OpenApiSupplierProductChange" : {
+        "type" : "object",
+        "properties" : {
+          "changeTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "ADDED", "PRICE", "AVAILABILITY" ]
+            },
+            "uniqueItems" : true
+          },
+          "lastChangedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "productId" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "ACTIVE", "OUT_OF_STOCK" ]
+          },
+          "variants" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiSupplierProductChangeVariant"
+            }
+          }
+        }
+      },
+      "OpenApiSupplierProductChangeVariant" : {
+        "type" : "object",
+        "properties" : {
+          "costPrice" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "stock" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "OpenApiSupplierProductChangesResponse" : {
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "list" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiSupplierProductChange"
+            }
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OpenApiSupplierProductPublishRequest" : {
+        "type" : "object",
+        "properties" : {
+          "storeId" : {
+            "type" : "string"
+          },
+          "supplierProductIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            },
+            "maxItems" : 100,
+            "minItems" : 0
+          }
+        }
+      },
+      "OpenApiSupplyItem" : {
+        "type" : "object",
+        "properties" : {
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32",
+            "example" : 2,
+            "minimum" : 1
+          },
+          "supplierProductId" : {
+            "type" : "string",
+            "example" : "product-123"
+          },
+          "variantId" : {
+            "type" : "string",
+            "example" : "variant-1"
+          }
+        }
+      },
+      "OpenApiSupplyOrderView" : {
+        "type" : "object",
+        "properties" : {
+          "carrier" : {
+            "type" : "string"
+          },
+          "carrierCode" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "currency" : {
+            "type" : "string",
+            "enum" : [ "KRW", "USD", "CNY", "JPY", "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "COP", "CRC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GNF", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF", "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JEP", "JMD", "JOD", "KES", "KGS", "KHR", "KID", "KMF", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS", "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "UYU", "UZS", "VED", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF", "XXX", "YER", "ZAR", "ZMW" ]
+          },
+          "id" : {
+            "type" : "string",
+            "example" : "supply-order-123"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiPlacedItem"
+            }
+          },
+          "number" : {
+            "type" : "string"
+          },
+          "orderId" : {
+            "type" : "string",
+            "description" : "Linked OriginDrop order ID. Null for direct supply orders."
+          },
+          "paidAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "paymentStatus" : {
+            "type" : "string",
+            "enum" : [ "NOT_PAID", "PAID", "FAILED", "REFUNDED" ]
+          },
+          "status" : {
+            "type" : "string",
+            "description" : "Processing status of this supply order.",
+            "enum" : [ "DRAFT", "PENDING", "ACCEPTED", "REJECTED", "SHIPPED", "CANCELED" ]
+          },
+          "storeId" : {
+            "type" : "string"
+          },
+          "totalAmount" : {
+            "type" : "number"
+          },
+          "trackingNumber" : {
+            "type" : "string"
+          },
+          "trackingUrl" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string",
+            "description" : "DIRECT when the supply order has no orderId, otherwise ORDER_LINKED.",
+            "enum" : [ "DIRECT", "ORDER_LINKED" ]
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PricingRule" : {
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "type" : "number",
+            "description" : "구간 시작 원가 (스토어 통화, 이상)"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "markup" : {
+            "type" : "number",
+            "description" : "마진: Fixed는 스토어 통화 금액, Percent는 백분율(%)"
+          },
+          "markupType" : {
+            "type" : "string",
+            "enum" : [ "Percent", "Fixed" ]
+          },
+          "to" : {
+            "type" : "number",
+            "description" : "구간 종료 원가 (스토어 통화, 미만)"
+          }
+        }
+      },
+      "ProductBrand" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ProductOption" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "$ref" : "#/components/schemas/TranslateString"
+          },
+          "values" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProductOptionValue"
+            }
+          }
+        }
+      },
+      "ProductOptionValue" : {
+        "type" : "object",
+        "properties" : {
+          "img" : {
+            "$ref" : "#/components/schemas/ImageObj"
+          },
+          "name" : {
+            "$ref" : "#/components/schemas/TranslateString"
+          },
+          "path" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ProductReviewInfo" : {
+        "type" : "object",
+        "properties" : {
+          "rating" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "reviewCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ProductSize" : {
+        "type" : "object",
+        "properties" : {
+          "hcm" : {
+            "type" : "number"
+          },
+          "lcm" : {
+            "type" : "number"
+          },
+          "wcm" : {
+            "type" : "number"
+          },
+          "weightKg" : {
+            "type" : "number"
+          }
+        }
+      },
+      "ProductVariant" : {
+        "type" : "object",
+        "properties" : {
+          "barcode" : {
+            "type" : "string"
+          },
+          "compareAtPrice" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "costPrice" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "fastShipping" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "path" : {
+            "type" : "string"
+          },
+          "retailPrice" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "setting" : {
+            "$ref" : "#/components/schemas/ProductVariantBasicSetting"
+          },
+          "shipping" : {
+            "$ref" : "#/components/schemas/SupplierShipping"
+          },
+          "size" : {
+            "$ref" : "#/components/schemas/ProductSize"
+          },
+          "stock" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ProductVariantBasicSetting" : {
+        "type" : "object",
+        "properties" : {
+          "assignedCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "currency" : {
+            "type" : "string",
+            "enum" : [ "KRW", "USD", "CNY", "JPY", "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "COP", "CRC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GNF", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF", "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JEP", "JMD", "JOD", "KES", "KGS", "KHR", "KID", "KMF", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS", "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "UYU", "UZS", "VED", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF", "XXX", "YER", "ZAR", "ZMW" ]
+          },
+          "dynamicPricingRules" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PricingRule"
+            }
+          },
+          "markupFixed" : {
+            "type" : "number"
+          },
+          "markupPercent" : {
+            "type" : "number"
+          }
+        }
+      },
+      "ShippingDestination" : {
+        "type" : "object",
+        "properties" : {
+          "country" : {
+            "type" : "string",
+            "enum" : [ "AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AR", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW", "ZZ" ]
+          },
+          "excludeCountries" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AR", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW", "ZZ" ]
+            }
+          },
+          "scope" : {
+            "type" : "string",
+            "enum" : [ "COUNTRY", "WORLDWIDE" ]
+          }
+        }
+      },
+      "ShippingLane" : {
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "type" : "string",
+            "enum" : [ "AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AR", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW", "ZZ" ]
+          },
+          "maxDeliverableAmount" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "services" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ShippingService"
+            }
+          },
+          "to" : {
+            "$ref" : "#/components/schemas/ShippingDestination"
+          }
+        }
+      },
+      "ShippingService" : {
+        "type" : "object",
+        "properties" : {
+          "etaDays" : {
+            "$ref" : "#/components/schemas/EtaDays"
+          },
+          "method" : {
+            "type" : "string",
+            "enum" : [ "AIR", "SEA" ]
+          },
+          "price" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          }
+        }
+      },
+      "SingleResponseBulkJobCreateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/BulkJobCreateResponse"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SingleResponseOpenApiAccountResponse" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/OpenApiAccountResponse"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SingleResponseOpenApiOrderView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/OpenApiOrderView"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SingleResponseOpenApiSupplierProductChangesResponse" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/OpenApiSupplierProductChangesResponse"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SingleResponseOpenApiSupplyOrderView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/OpenApiSupplyOrderView"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SingleResponseSupplierProductView" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/SupplierProductView"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SingleResponseSupplyOrderEstimateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/SupplyOrderEstimateResponse"
+          },
+          "msg" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SupplierProductEventInfo" : {
+        "type" : "object",
+        "properties" : {
+          "endDate" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "SupplierProductPackageComponent" : {
+        "type" : "object",
+        "properties" : {
+          "compareAtPrice" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "costPrice" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "fastShipping" : {
+            "type" : "boolean"
+          },
+          "image" : {
+            "$ref" : "#/components/schemas/ImageObj"
+          },
+          "optionValues" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplierProductPackageOptionValue"
+            }
+          },
+          "productName" : {
+            "type" : "string"
+          },
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "retailPrice" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          },
+          "sourceSupplierProductId" : {
+            "type" : "string"
+          },
+          "sourceVariantId" : {
+            "type" : "string"
+          },
+          "supplierId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SupplierProductPackageInfo" : {
+        "type" : "object",
+        "properties" : {
+          "bundleKey" : {
+            "type" : "string"
+          },
+          "components" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplierProductPackageComponent"
+            }
+          },
+          "shippingOverrides" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplierProductPackageShippingOverride"
+            }
+          }
+        }
+      },
+      "SupplierProductPackageOptionValue" : {
+        "type" : "object",
+        "properties" : {
+          "optionName" : {
+            "type" : "string"
+          },
+          "valueName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SupplierProductPackageShippingOverride" : {
+        "type" : "object",
+        "properties" : {
+          "country" : {
+            "type" : "string",
+            "enum" : [ "AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AR", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW", "ZZ" ]
+          },
+          "method" : {
+            "type" : "string",
+            "enum" : [ "AIR", "SEA" ]
+          },
+          "price" : {
+            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal"
+          }
+        }
+      },
+      "SupplierProductView" : {
+        "type" : "object",
+        "properties" : {
+          "_id" : {
+            "type" : "string"
+          },
+          "brand" : {
+            "$ref" : "#/components/schemas/ProductBrand"
+          },
+          "categoryId" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "dim" : {
+            "type" : "boolean"
+          },
+          "discountRate" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "eventInfo" : {
+            "$ref" : "#/components/schemas/SupplierProductEventInfo"
+          },
+          "example" : {
+            "type" : "boolean"
+          },
+          "fromUrl" : {
+            "type" : "string"
+          },
+          "hasPlusContents" : {
+            "type" : "boolean"
+          },
+          "imgs" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ImageObj"
+            }
+          },
+          "imported" : {
+            "type" : "boolean"
+          },
+          "live" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "$ref" : "#/components/schemas/TranslateString"
+          },
+          "new" : {
+            "type" : "boolean"
+          },
+          "options" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProductOption"
+            }
+          },
+          "packageCreatedBy" : {
+            "type" : "string"
+          },
+          "packageInfo" : {
+            "$ref" : "#/components/schemas/SupplierProductPackageInfo"
+          },
+          "productType" : {
+            "type" : "string",
+            "enum" : [ "STANDARD", "SELLER_PACKAGE", "EVENT", "SUPPLIER_PACKAGE" ]
+          },
+          "review" : {
+            "$ref" : "#/components/schemas/ProductReviewInfo"
+          },
+          "score" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "GENERAL", "DAISO" ]
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "REQUEST", "ACTIVE", "OUT_OF_STOCK" ]
+          },
+          "storeTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "SHOPIFY" ]
+            }
+          },
+          "supplierId" : {
+            "type" : "string"
+          },
+          "supplierType" : {
+            "type" : "string",
+            "enum" : [ "INTERNAL", "EXTERNAL" ]
+          },
+          "tags" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "updatedAt" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "variants" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProductVariant"
+            }
+          }
+        }
+      },
+      "SupplierShipping" : {
+        "type" : "object",
+        "properties" : {
+          "lanes" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ShippingLane"
+            }
+          }
+        }
+      },
+      "SupplyOrderEstimateItem" : {
+        "type" : "object",
+        "properties" : {
+          "costPerUnit" : {
+            "type" : "number"
+          },
+          "costSubtotal" : {
+            "type" : "number"
+          },
+          "etaDays" : {
+            "$ref" : "#/components/schemas/EtaDays"
+          },
+          "lineItemId" : {
+            "type" : "string"
+          },
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "shippingFee" : {
+            "type" : "number"
+          },
+          "shippingMethod" : {
+            "type" : "string",
+            "enum" : [ "AIR", "SEA" ]
+          },
+          "supplierProductId" : {
+            "type" : "string"
+          },
+          "supplierProductVariantId" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SupplyOrderEstimateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "couponDiscount" : {
+            "type" : "number"
+          },
+          "currency" : {
+            "type" : "string",
+            "enum" : [ "KRW", "USD", "CNY", "JPY", "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "COP", "CRC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GNF", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF", "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JEP", "JMD", "JOD", "KES", "KGS", "KHR", "KID", "KMF", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS", "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "UYU", "UZS", "VED", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF", "XXX", "YER", "ZAR", "ZMW" ]
+          },
+          "fastShipping" : {
+            "type" : "boolean"
+          },
+          "importDuty" : {
+            "type" : "number"
+          },
+          "importVAT" : {
+            "type" : "number"
+          },
+          "iossHandlingFee" : {
+            "type" : "number"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplyOrderEstimateItem"
+            }
+          },
+          "processingFee" : {
+            "type" : "number"
+          },
+          "productSubtotal" : {
+            "type" : "number"
+          },
+          "shippingFee" : {
+            "type" : "number"
+          },
+          "totalAmount" : {
+            "type" : "number"
+          }
+        }
+      },
+      "SupplyShippingAddressRequest" : {
+        "type" : "object",
+        "properties" : {
+          "address1" : {
+            "type" : "string"
+          },
+          "address2" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "countryCode" : {
+            "type" : "string",
+            "enum" : [ "AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AR", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW", "ZZ" ]
+          },
+          "firstName" : {
+            "type" : "string"
+          },
+          "lastName" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "province" : {
+            "type" : "string"
+          },
+          "zip" : {
+            "type" : "string"
+          }
+        }
+      },
+      "TranslateString" : {
+        "type" : "object",
+        "properties" : {
+          "oriData" : {
+            "type" : "string"
+          },
+          "oriLocate" : {
+            "type" : "string",
+            "enum" : [ "KO", "EN", "JA", "ZH" ]
+          },
+          "transMap" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "openApiKey" : {
+        "scheme" : "bearer",
+        "type" : "http"
+      }
+    }
+  }
+}
