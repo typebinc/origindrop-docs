@@ -693,7 +693,8 @@
             "format" : "int32",
             "description" : "Number of items accepted into the job."
           }
-        }
+        },
+        "required" : [ "bulkJobId", "totalCount" ]
       },
       "ConvertCurrencyBigDecimal" : {
         "type" : "object",
@@ -710,11 +711,12 @@
           "transMap" : {
             "type" : "object",
             "additionalProperties" : {
-              "type" : "number"
+              "$ref" : "#/components/schemas/NullableAmount"
             },
             "description" : "Available converted amounts keyed by currency code."
           }
-        }
+        },
+        "required" : [ "oriCurrency", "oriData" ]
       },
       "EtaDays" : {
         "type" : "object",
@@ -729,20 +731,22 @@
             "format" : "int32",
             "description" : "Lower end of the estimated delivery range, in days."
           }
-        }
+        },
+        "required" : [ "max", "min" ]
       },
       "ImageObj" : {
         "type" : "object",
         "properties" : {
           "shopifyImageId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Shopify image ID, when one has been assigned."
           },
           "url" : {
             "type" : "string",
             "description" : "URL of the image."
           }
-        }
+        },
+        "required" : [ "shopifyImageId", "url" ]
       },
       "ListResponseOpenApiOrderView" : {
         "type" : "object",
@@ -768,11 +772,12 @@
             "description" : "True when the request completed successfully."
           },
           "totalSize" : {
-            "type" : "integer",
+            "type" : [ "integer", "null" ],
             "format" : "int64",
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
-        }
+        },
+        "required" : [ "code", "list", "msg", "success", "totalSize" ]
       },
       "ListResponseOpenApiStoreResponse" : {
         "type" : "object",
@@ -798,11 +803,12 @@
             "description" : "True when the request completed successfully."
           },
           "totalSize" : {
-            "type" : "integer",
+            "type" : [ "integer", "null" ],
             "format" : "int64",
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
-        }
+        },
+        "required" : [ "code", "list", "msg", "success", "totalSize" ]
       },
       "ListResponseOpenApiSupplierProductView" : {
         "type" : "object",
@@ -828,11 +834,12 @@
             "description" : "True when the request completed successfully."
           },
           "totalSize" : {
-            "type" : "integer",
+            "type" : [ "integer", "null" ],
             "format" : "int64",
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
-        }
+        },
+        "required" : [ "code", "list", "msg", "success", "totalSize" ]
       },
       "ListResponseOpenApiSupplyOrderView" : {
         "type" : "object",
@@ -858,11 +865,15 @@
             "description" : "True when the request completed successfully."
           },
           "totalSize" : {
-            "type" : "integer",
+            "type" : [ "integer", "null" ],
             "format" : "int64",
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
-        }
+        },
+        "required" : [ "code", "list", "msg", "success", "totalSize" ]
+      },
+      "NullableAmount" : {
+        "type" : [ "number", "null" ]
       },
       "OpenApiAccountResponse" : {
         "type" : "object",
@@ -889,7 +900,8 @@
             "type" : "string",
             "description" : "OriginDrop ID of the account that owns the API key."
           }
-        }
+        },
+        "required" : [ "balance", "createdAt", "currency", "email", "userId" ]
       },
       "OpenApiDirectSupplyOrderRequest" : {
         "type" : "object",
@@ -934,6 +946,9 @@
           }
         }
       },
+      "OpenApiNull" : {
+        "type" : "null"
+      },
       "OpenApiOrderItemRow" : {
         "type" : "object",
         "properties" : {
@@ -943,11 +958,11 @@
             "description" : "Units of this order line in itemBucketStatus."
           },
           "externalProductId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Shopify product ID recorded on the order line, when available."
           },
           "externalVariantId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Shopify variant ID recorded on the order line, when available."
           },
           "itemBucketStatus" : {
@@ -965,7 +980,7 @@
             "description" : "Total units originally ordered on this line. Repeated across rows that share a lineItemId."
           },
           "productName" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Product name recorded on the order line."
           },
           "rowId" : {
@@ -973,18 +988,19 @@
             "description" : "Identifies this line and state within the order. Use lineItemId to group rows from the same original line."
           },
           "supplierProductId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Linked OriginDrop supplier product ID. A supply request requires both supplier IDs on the same line."
           },
           "supplierProductVariantId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Linked variant ID within the supplier product, when available."
           },
           "variantName" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Variant name recorded on the order line."
           }
-        }
+        },
+        "required" : [ "bucketQuantity", "externalProductId", "externalVariantId", "itemBucketStatus", "lineItemId", "originalQuantityOrdered", "productName", "rowId", "supplierProductId", "supplierProductVariantId", "variantName" ]
       },
       "OpenApiOrderView" : {
         "type" : "object",
@@ -1010,11 +1026,11 @@
             "description" : "Time the customer placed the order, in ISO 8601 format."
           },
           "shopifyOrderId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Original order ID assigned by Shopify."
           },
           "shopifyOrderName" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Order name displayed in Shopify.",
             "example" : "#101"
           },
@@ -1023,16 +1039,21 @@
             "description" : "OriginDrop ID of the store that received the order. Pass it with the order ID when retrieving this order."
           },
           "supplyRequest" : {
-            "$ref" : "#/components/schemas/OrderDetailSupplyRequestView",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/OrderDetailSupplyRequestView"
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
             "description" : "Linked lines and remaining quantities to consider for an estimate. Null for a cancelled Shopify order or when no linked units remain. Estimates recheck availability. The order-based estimate and checkout endpoints take only the order ID."
           }
-        }
+        },
+        "required" : [ "hasLinkedSupplierItems", "id", "itemRows", "orderedAt", "shopifyOrderId", "shopifyOrderName", "storeId", "supplyRequest" ]
       },
       "OpenApiPlacedItem" : {
         "type" : "object",
         "properties" : {
           "lineItemId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Line ID in the linked marketplace order, when present."
           },
           "quantity" : {
@@ -1048,7 +1069,8 @@
             "type" : "string",
             "description" : "ID of the purchased variant within the supplier product."
           }
-        }
+        },
+        "required" : [ "lineItemId", "quantity", "supplierProductId", "variantId" ]
       },
       "OpenApiStoreResponse" : {
         "type" : "object",
@@ -1066,7 +1088,8 @@
             "description" : "Commerce platform used by the connected store.",
             "enum" : [ "SHOPIFY" ]
           }
-        }
+        },
+        "required" : [ "domain", "storeId", "storeType" ]
       },
       "OpenApiSupplierProductChange" : {
         "type" : "object",
@@ -1101,7 +1124,8 @@
               "$ref" : "#/components/schemas/OpenApiSupplierProductChangeVariant"
             }
           }
-        }
+        },
+        "required" : [ "changeTypes", "lastChangedAt", "state", "supplierProductId", "variants" ]
       },
       "OpenApiSupplierProductChangeVariant" : {
         "type" : "object",
@@ -1119,7 +1143,8 @@
             "format" : "int32",
             "description" : "Current number of units in stock for this variant."
           }
-        }
+        },
+        "required" : [ "costPrice", "id", "stock" ]
       },
       "OpenApiSupplierProductChangesResponse" : {
         "type" : "object",
@@ -1141,7 +1166,8 @@
             "format" : "date-time",
             "description" : "Exclusive end of the interval. After processing the list, send this timestamp as from on the next request, even if the list is empty."
           }
-        }
+        },
+        "required" : [ "from", "list", "to" ]
       },
       "OpenApiSupplierProductPublishRequest" : {
         "type" : "object",
@@ -1165,7 +1191,7 @@
         "type" : "object",
         "properties" : {
           "barcode" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Barcode supplied for this variant, when available. Treat it as text to preserve leading zeros."
           },
           "compareAtPrice" : {
@@ -1193,7 +1219,11 @@
             "description" : "Retail price for one unit of this variant."
           },
           "size" : {
-            "$ref" : "#/components/schemas/ProductSize",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/ProductSize"
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
             "description" : "Physical dimensions and weight of the variant, when provided."
           },
           "stock" : {
@@ -1201,21 +1231,26 @@
             "format" : "int32",
             "description" : "Current number of units in stock for this variant."
           }
-        }
+        },
+        "required" : [ "barcode", "compareAtPrice", "costPrice", "fastShipping", "id", "path", "retailPrice", "size", "stock" ]
       },
       "OpenApiSupplierProductView" : {
         "type" : "object",
         "properties" : {
           "_id" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "OriginDrop supplier product ID. Use this value to retrieve or publish the product, or as supplierProductId in a direct supply order."
           },
           "brand" : {
-            "$ref" : "#/components/schemas/ProductBrand",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/ProductBrand"
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
             "description" : "Brand associated with this product, when available."
           },
           "categoryId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "OriginDrop ID of the product's catalog category, when assigned."
           },
           "createdAt" : {
@@ -1224,16 +1259,16 @@
             "description" : "Time the catalog product was created, in milliseconds since the Unix epoch."
           },
           "description" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Product description provided for the account, when available."
           },
           "discountRate" : {
-            "type" : "number",
+            "type" : [ "number", "null" ],
             "format" : "double",
             "description" : "Discount percentage calculated from the first variant's compare-at price and supplier cost, when available."
           },
           "hasPlusContents" : {
-            "type" : "boolean",
+            "type" : [ "boolean", "null" ],
             "description" : "Whether enhanced Plus content is available for this product."
           },
           "imgs" : {
@@ -1243,21 +1278,21 @@
               "$ref" : "#/components/schemas/ImageObj"
             }
           },
-          "imported" : {
-            "type" : "boolean",
+          "isImported" : {
+            "type" : [ "boolean", "null" ],
             "description" : "Whether the product has been imported for the store specified by storeId."
           },
-          "live" : {
-            "type" : "boolean",
+          "isLive" : {
+            "type" : [ "boolean", "null" ],
             "description" : "Whether the product is live in the store specified by storeId."
+          },
+          "isNew" : {
+            "type" : "boolean",
+            "description" : "True for products created within the last 10 days."
           },
           "name" : {
             "$ref" : "#/components/schemas/TranslateString",
             "description" : "Product name in its original language with available translations."
-          },
-          "new" : {
-            "type" : "boolean",
-            "description" : "True for products created within the last 10 days."
           },
           "options" : {
             "type" : "array",
@@ -1267,11 +1302,15 @@
             }
           },
           "packageCreatedBy" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "OriginDrop account ID of the package creator, when recorded."
           },
           "packageInfo" : {
-            "$ref" : "#/components/schemas/SupplierProductPackageInfo",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/SupplierProductPackageInfo"
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
             "description" : "Component variants, quantities and shipping overrides for a package product."
           },
           "productType" : {
@@ -1280,9 +1319,13 @@
             "enum" : [ "STANDARD", "SELLER_PACKAGE", "EVENT", "SUPPLIER_PACKAGE" ]
           },
           "source" : {
-            "type" : "string",
-            "description" : "Catalog source from which the product was collected, when recorded.",
-            "enum" : [ "GENERAL", "DAISO" ]
+            "anyOf" : [ {
+              "type" : "string",
+              "enum" : [ "GENERAL", "DAISO" ]
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
+            "description" : "Catalog source from which the product was collected, when recorded."
           },
           "state" : {
             "type" : "string",
@@ -1316,7 +1359,8 @@
               "$ref" : "#/components/schemas/OpenApiSupplierProductVariant"
             }
           }
-        }
+        },
+        "required" : [ "_id", "brand", "categoryId", "createdAt", "description", "discountRate", "hasPlusContents", "imgs", "isImported", "isLive", "isNew", "name", "options", "packageCreatedBy", "packageInfo", "productType", "source", "state", "storeTypes", "tags", "updatedAt", "variants" ]
       },
       "OpenApiSupplyItem" : {
         "type" : "object",
@@ -1344,11 +1388,11 @@
         "type" : "object",
         "properties" : {
           "carrier" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Name of the shipping carrier, when registered."
           },
           "carrierCode" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Code identifying the shipping carrier, when registered."
           },
           "createdAt" : {
@@ -1357,9 +1401,13 @@
             "description" : "Time the supply order was created, in ISO 8601 format."
           },
           "currency" : {
-            "type" : "string",
-            "description" : "Currency code for the supply order total.",
-            "enum" : [ "KRW", "USD", "CNY", "JPY", "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "COP", "CRC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GNF", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF", "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JEP", "JMD", "JOD", "KES", "KGS", "KHR", "KID", "KMF", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS", "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "UYU", "UZS", "VED", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF", "XXX", "YER", "ZAR", "ZMW" ]
+            "anyOf" : [ {
+              "type" : "string",
+              "enum" : [ "KRW", "USD", "CNY", "JPY", "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN", "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL", "BSD", "BTN", "BWP", "BYN", "BZD", "CAD", "CDF", "CHF", "CLP", "COP", "CRC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP", "GMD", "GNF", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF", "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JEP", "JMD", "JOD", "KES", "KGS", "KHR", "KID", "KMF", "KWD", "KYD", "KZT", "LAK", "LBP", "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD", "MMK", "MNT", "MOP", "MRU", "MUR", "MVR", "MWK", "MXN", "MYR", "MZN", "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK", "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "RWF", "SAR", "SBD", "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SSP", "STN", "SYP", "SZL", "THB", "TJS", "TMT", "TND", "TOP", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX", "UYU", "UZS", "VED", "VES", "VND", "VUV", "WST", "XAF", "XCD", "XOF", "XPF", "XXX", "YER", "ZAR", "ZMW" ]
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
+            "description" : "Currency code for the supply order total."
           },
           "id" : {
             "type" : "string",
@@ -1374,15 +1422,15 @@
             }
           },
           "number" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Display number assigned to the supply order, when available."
           },
           "orderId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Linked OriginDrop order ID. Null for direct supply orders."
           },
           "paidAt" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "format" : "date-time",
             "description" : "Time payment was recorded, when available."
           },
@@ -1397,19 +1445,19 @@
             "enum" : [ "DRAFT", "PENDING", "ACCEPTED", "REJECTED", "SHIPPED", "CANCELED" ]
           },
           "storeId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "OriginDrop ID of the store associated with the supply order, if any."
           },
           "totalAmount" : {
-            "type" : "number",
+            "type" : [ "number", "null" ],
             "description" : "Total amount recorded for the supply order, expressed in currency."
           },
           "trackingNumber" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Tracking number assigned to the shipment, when available."
           },
           "trackingUrl" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Link to the carrier's shipment tracking page, when available."
           },
           "type" : {
@@ -1422,7 +1470,8 @@
             "format" : "date-time",
             "description" : "Time the supply order was last updated, in ISO 8601 format."
           }
-        }
+        },
+        "required" : [ "carrier", "carrierCode", "createdAt", "currency", "id", "items", "number", "orderId", "paidAt", "paymentStatus", "status", "storeId", "totalAmount", "trackingNumber", "trackingUrl", "type", "updatedAt" ]
       },
       "OrderDetailSupplyRequestItemView" : {
         "type" : "object",
@@ -1436,7 +1485,8 @@
             "format" : "int32",
             "description" : "Units remaining on this line after accounting for existing supply orders, shipping, cancellations and returns."
           }
-        }
+        },
+        "required" : [ "lineItemId", "quantity" ]
       },
       "OrderDetailSupplyRequestView" : {
         "type" : "object",
@@ -1448,20 +1498,22 @@
               "$ref" : "#/components/schemas/OrderDetailSupplyRequestItemView"
             }
           }
-        }
+        },
+        "required" : [ "items" ]
       },
       "ProductBrand" : {
         "type" : "object",
         "properties" : {
           "code" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Catalog brand code, when assigned."
           },
           "name" : {
             "type" : "string",
             "description" : "Display name of the brand."
           }
-        }
+        },
+        "required" : [ "code", "name" ]
       },
       "ProductOption" : {
         "type" : "object",
@@ -1477,13 +1529,18 @@
               "$ref" : "#/components/schemas/ProductOptionValue"
             }
           }
-        }
+        },
+        "required" : [ "name", "values" ]
       },
       "ProductOptionValue" : {
         "type" : "object",
         "properties" : {
           "img" : {
-            "$ref" : "#/components/schemas/ImageObj",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/ImageObj"
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
             "description" : "Image associated with this choice, when provided."
           },
           "name" : {
@@ -1494,28 +1551,30 @@
             "type" : "string",
             "description" : "Option value identifier. A variant's path contains the identifiers for its selected values."
           }
-        }
+        },
+        "required" : [ "img", "name", "path" ]
       },
       "ProductSize" : {
         "type" : "object",
         "properties" : {
-          "hcm" : {
-            "type" : "number",
+          "hCm" : {
+            "type" : [ "number", "null" ],
             "description" : "Height in centimeters."
           },
-          "lcm" : {
-            "type" : "number",
+          "lCm" : {
+            "type" : [ "number", "null" ],
             "description" : "Length in centimeters."
           },
-          "wcm" : {
-            "type" : "number",
+          "wCm" : {
+            "type" : [ "number", "null" ],
             "description" : "Width in centimeters."
           },
           "weightKg" : {
-            "type" : "number",
+            "type" : [ "number", "null" ],
             "description" : "Weight in kilograms."
           }
-        }
+        },
+        "required" : [ "hCm", "lCm", "wCm", "weightKg" ]
       },
       "SingleResponseBulkJobCreateResponse" : {
         "type" : "object",
@@ -1537,7 +1596,8 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           }
-        }
+        },
+        "required" : [ "code", "data", "msg", "success" ]
       },
       "SingleResponseOpenApiAccountResponse" : {
         "type" : "object",
@@ -1559,7 +1619,8 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           }
-        }
+        },
+        "required" : [ "code", "data", "msg", "success" ]
       },
       "SingleResponseOpenApiOrderView" : {
         "type" : "object",
@@ -1581,7 +1642,8 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           }
-        }
+        },
+        "required" : [ "code", "data", "msg", "success" ]
       },
       "SingleResponseOpenApiSupplierProductChangesResponse" : {
         "type" : "object",
@@ -1603,7 +1665,8 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           }
-        }
+        },
+        "required" : [ "code", "data", "msg", "success" ]
       },
       "SingleResponseOpenApiSupplierProductView" : {
         "type" : "object",
@@ -1625,7 +1688,8 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           }
-        }
+        },
+        "required" : [ "code", "data", "msg", "success" ]
       },
       "SingleResponseOpenApiSupplyOrderView" : {
         "type" : "object",
@@ -1647,7 +1711,8 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           }
-        }
+        },
+        "required" : [ "code", "data", "msg", "success" ]
       },
       "SingleResponseSupplyOrderEstimateResponse" : {
         "type" : "object",
@@ -1669,7 +1734,8 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           }
-        }
+        },
+        "required" : [ "code", "data", "msg", "success" ]
       },
       "SupplierProductPackageComponent" : {
         "type" : "object",
@@ -1687,7 +1753,11 @@
             "description" : "Whether the variant qualified for fast shipping when the package was created."
           },
           "image" : {
-            "$ref" : "#/components/schemas/ImageObj",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/ImageObj"
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
             "description" : "Component image recorded for the package, when available."
           },
           "optionValues" : {
@@ -1722,13 +1792,14 @@
             "type" : "string",
             "description" : "OriginDrop ID of the supplier providing this component."
           }
-        }
+        },
+        "required" : [ "compareAtPrice", "costPrice", "fastShipping", "image", "optionValues", "productName", "quantity", "retailPrice", "sourceSupplierProductId", "sourceVariantId", "supplierId" ]
       },
       "SupplierProductPackageInfo" : {
         "type" : "object",
         "properties" : {
           "bundleKey" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Key used to identify duplicate package configurations, when available."
           },
           "components" : {
@@ -1745,7 +1816,8 @@
               "$ref" : "#/components/schemas/SupplierProductPackageShippingOverride"
             }
           }
-        }
+        },
+        "required" : [ "bundleKey", "components", "shippingOverrides" ]
       },
       "SupplierProductPackageOptionValue" : {
         "type" : "object",
@@ -1758,7 +1830,8 @@
             "type" : "string",
             "description" : "Option value selected for the component."
           }
-        }
+        },
+        "required" : [ "optionName", "valueName" ]
       },
       "SupplierProductPackageShippingOverride" : {
         "type" : "object",
@@ -1777,7 +1850,8 @@
             "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal",
             "description" : "Package shipping rate for the specified country and method."
           }
-        }
+        },
+        "required" : [ "country", "method", "price" ]
       },
       "SupplyOrderEstimateItem" : {
         "type" : "object",
@@ -1791,11 +1865,15 @@
             "description" : "Estimated supplier cost for the requested quantity before shipping and fees."
           },
           "etaDays" : {
-            "$ref" : "#/components/schemas/EtaDays",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/EtaDays"
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
             "description" : "Estimated minimum and maximum delivery time in days, when available."
           },
           "lineItemId" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Line ID from the linked marketplace order, when applicable."
           },
           "quantity" : {
@@ -1808,9 +1886,13 @@
             "description" : "Portion of the estimated shipping charge allocated to this line."
           },
           "shippingMethod" : {
-            "type" : "string",
-            "description" : "Shipping method used for this line, when available.",
-            "enum" : [ "AIR", "SEA" ]
+            "anyOf" : [ {
+              "type" : "string",
+              "enum" : [ "AIR", "SEA" ]
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
+            "description" : "Shipping method used for this line, when available."
           },
           "supplierProductId" : {
             "type" : "string",
@@ -1820,7 +1902,8 @@
             "type" : "string",
             "description" : "ID of the specific supplier variant being quoted."
           }
-        }
+        },
+        "required" : [ "costPerUnit", "costSubtotal", "etaDays", "lineItemId", "quantity", "shippingFee", "shippingMethod", "supplierProductId", "supplierProductVariantId" ]
       },
       "SupplyOrderEstimateResponse" : {
         "type" : "object",
@@ -1873,7 +1956,8 @@
             "type" : "number",
             "description" : "Estimated amount payable after applicable shipping, discounts, fees and taxes."
           }
-        }
+        },
+        "required" : [ "couponDiscount", "currency", "fastShipping", "importDuty", "importVAT", "iossHandlingFee", "items", "processingFee", "productSubtotal", "shippingFee", "totalAmount" ]
       },
       "SupplyShippingAddressRequest" : {
         "type" : "object",
@@ -1921,13 +2005,17 @@
         "type" : "object",
         "properties" : {
           "oriData" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Value in the original language."
           },
           "oriLocate" : {
-            "type" : "string",
-            "description" : "Language code of the original value.",
-            "enum" : [ "KO", "EN", "JA", "ZH" ]
+            "anyOf" : [ {
+              "type" : "string",
+              "enum" : [ "KO", "EN", "JA", "ZH" ]
+            }, {
+              "$ref" : "#/components/schemas/OpenApiNull"
+            } ],
+            "description" : "Language code of the original value."
           },
           "transMap" : {
             "type" : "object",
@@ -1936,7 +2024,8 @@
             },
             "description" : "Available translations keyed by language code."
           }
-        }
+        },
+        "required" : [ "oriData", "oriLocate" ]
       }
     },
     "securitySchemes" : {
