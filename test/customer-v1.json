@@ -380,7 +380,7 @@
           "example" : "2026-11-24T00:00:00Z",
           "in" : "query",
           "name" : "from",
-          "required" : false,
+          "required" : true,
           "schema" : {
             "type" : "string",
             "format" : "date-time",
@@ -937,13 +937,15 @@
           },
           "shippingAddress" : {
             "$ref" : "#/components/schemas/SupplyShippingAddressRequest",
-            "description" : "Recipient and destination used to validate delivery and calculate shipping and taxes."
+            "description" : "Recipient and destination used to validate delivery and calculate shipping and taxes.",
+            "required" : [ "address1", "city", "countryCode", "phone" ]
           },
           "storeId" : {
             "type" : "string",
             "description" : "Optional OriginDrop store ID to associate with this purchase. The store must belong to your account."
           }
-        }
+        },
+        "required" : [ "items", "shippingAddress" ]
       },
       "OpenApiOrderItemRow" : {
         "type" : "object",
@@ -1178,7 +1180,8 @@
             "maxItems" : 100,
             "minItems" : 0
           }
-        }
+        },
+        "required" : [ "storeId", "supplierProductIds" ]
       },
       "OpenApiSupplierProductVariant" : {
         "type" : "object",
@@ -1187,13 +1190,9 @@
             "type" : [ "string", "null" ],
             "description" : "Barcode supplied for this variant, when available. Treat it as text to preserve leading zeros."
           },
-          "compareAtPrice" : {
-            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal",
-            "description" : "Reference list price for one unit before discount."
-          },
           "costPrice" : {
             "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal",
-            "description" : "Supplier cost for one unit, before shipping, taxes and fees."
+            "description" : "Supplier price for one unit when placing a supply order, before shipping, taxes and fees."
           },
           "fastShipping" : {
             "type" : "boolean",
@@ -1207,10 +1206,6 @@
             "type" : "string",
             "description" : "Semicolon-separated option value paths. Match each segment to a value in options."
           },
-          "retailPrice" : {
-            "$ref" : "#/components/schemas/ConvertCurrencyBigDecimal",
-            "description" : "Retail price for one unit of this variant."
-          },
           "size" : {
             "type" : [ "object", "null" ],
             "$ref" : "#/components/schemas/ProductSize",
@@ -1222,7 +1217,7 @@
             "description" : "Current number of units in stock for this variant."
           }
         },
-        "required" : [ "compareAtPrice", "costPrice", "fastShipping", "id", "path", "retailPrice", "stock" ]
+        "required" : [ "costPrice", "fastShipping", "id", "path", "stock" ]
       },
       "OpenApiSupplierProductView" : {
         "type" : [ "object", "null" ],
@@ -1363,7 +1358,8 @@
             "description" : "ID of a variant belonging to the specified supplier product.",
             "example" : "variant-1"
           }
-        }
+        },
+        "required" : [ "quantity", "supplierProductId", "variantId" ]
       },
       "OpenApiSupplyOrderView" : {
         "type" : [ "object", "null" ],
