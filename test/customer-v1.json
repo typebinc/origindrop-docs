@@ -65,6 +65,30 @@
             "format" : "int32",
             "default" : 10
           }
+        }, {
+          "description" : "Return orders containing units in this item state and show only matching itemRows. Omit to include all states. totalSize counts orders matching the search index. A page can contain fewer orders if their saved rows no longer match. supplyRequest still covers the whole order.",
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "description" : "Return orders containing units in this item state and show only matching itemRows. Omit to include all states. totalSize counts orders matching the search index. A page can contain fewer orders if their saved rows no longer match. supplyRequest still covers the whole order.",
+            "enum" : [ "PENDING", "ORDERING", "SHIPPED", "CANCELLED", "RETURNED" ]
+          }
+        }, {
+          "description" : "Look back this many days from now using orderedAt. Use 1 to 30, or pass 0 for all dates. Omitting days also includes all dates.",
+          "example" : 7,
+          "in" : "query",
+          "name" : "days",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Look back this many days from now using orderedAt. Use 1 to 30, or pass 0 for all dates. Omitting days also includes all dates.",
+            "example" : 7,
+            "maximum" : 30,
+            "minimum" : 0
+          }
         } ],
         "responses" : {
           "200" : {
@@ -105,6 +129,16 @@
           "schema" : {
             "type" : "string",
             "default" : ""
+          }
+        }, {
+          "description" : "Show only itemRows in this state. A matching order is returned with empty itemRows when no units have this state. supplyRequest still covers the whole order.",
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "description" : "Show only itemRows in this state. A matching order is returned with empty itemRows when no units have this state. supplyRequest still covers the whole order.",
+            "enum" : [ "PENDING", "ORDERING", "SHIPPED", "CANCELLED", "RETURNED" ]
           }
         } ],
         "responses" : {
