@@ -746,7 +746,7 @@
             "description" : "URL of the image."
           }
         },
-        "required" : [ "shopifyImageId", "url" ]
+        "required" : [ "url" ]
       },
       "ListResponseOpenApiOrderView" : {
         "type" : "object",
@@ -757,14 +757,14 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "list" : {
-            "type" : "array",
+            "type" : [ "array", "null" ],
             "description" : "Records returned by this request. An empty array means there are no records to show for this page or filter.",
             "items" : {
               "$ref" : "#/components/schemas/OpenApiOrderView"
             }
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -777,7 +777,7 @@
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
         },
-        "required" : [ "code", "list", "msg", "success", "totalSize" ]
+        "required" : [ "code", "success" ]
       },
       "ListResponseOpenApiStoreResponse" : {
         "type" : "object",
@@ -788,14 +788,14 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "list" : {
-            "type" : "array",
+            "type" : [ "array", "null" ],
             "description" : "Records returned by this request. An empty array means there are no records to show for this page or filter.",
             "items" : {
               "$ref" : "#/components/schemas/OpenApiStoreResponse"
             }
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -808,7 +808,7 @@
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
         },
-        "required" : [ "code", "list", "msg", "success", "totalSize" ]
+        "required" : [ "code", "success" ]
       },
       "ListResponseOpenApiSupplierProductView" : {
         "type" : "object",
@@ -819,14 +819,14 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "list" : {
-            "type" : "array",
+            "type" : [ "array", "null" ],
             "description" : "Records returned by this request. An empty array means there are no records to show for this page or filter.",
             "items" : {
               "$ref" : "#/components/schemas/OpenApiSupplierProductView"
             }
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -839,7 +839,7 @@
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
         },
-        "required" : [ "code", "list", "msg", "success", "totalSize" ]
+        "required" : [ "code", "success" ]
       },
       "ListResponseOpenApiSupplyOrderView" : {
         "type" : "object",
@@ -850,14 +850,14 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "list" : {
-            "type" : "array",
+            "type" : [ "array", "null" ],
             "description" : "Records returned by this request. An empty array means there are no records to show for this page or filter.",
             "items" : {
               "$ref" : "#/components/schemas/OpenApiSupplyOrderView"
             }
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -870,7 +870,7 @@
             "description" : "Total number of matching records across all pages, when the endpoint provides a count."
           }
         },
-        "required" : [ "code", "list", "msg", "success", "totalSize" ]
+        "required" : [ "code", "success" ]
       },
       "NullableAmount" : {
         "type" : [ "number", "null" ]
@@ -1000,7 +1000,7 @@
             "description" : "Variant name recorded on the order line."
           }
         },
-        "required" : [ "bucketQuantity", "externalProductId", "externalVariantId", "itemBucketStatus", "lineItemId", "originalQuantityOrdered", "productName", "rowId", "supplierProductId", "supplierProductVariantId", "variantName" ]
+        "required" : [ "bucketQuantity", "itemBucketStatus", "lineItemId", "originalQuantityOrdered", "rowId" ]
       },
       "OpenApiOrderView" : {
         "type" : "object",
@@ -1047,7 +1047,7 @@
             "description" : "Linked lines and remaining quantities to consider for an estimate. Null for a cancelled Shopify order or when no linked units remain. Estimates recheck availability. The order-based estimate and checkout endpoints take only the order ID."
           }
         },
-        "required" : [ "hasLinkedSupplierItems", "id", "itemRows", "orderedAt", "shopifyOrderId", "shopifyOrderName", "storeId", "supplyRequest" ]
+        "required" : [ "hasLinkedSupplierItems", "id", "itemRows", "orderedAt", "storeId" ]
       },
       "OpenApiPlacedItem" : {
         "type" : "object",
@@ -1070,7 +1070,7 @@
             "description" : "ID of the purchased variant within the supplier product."
           }
         },
-        "required" : [ "lineItemId", "quantity", "supplierProductId", "variantId" ]
+        "required" : [ "quantity", "supplierProductId", "variantId" ]
       },
       "OpenApiStoreResponse" : {
         "type" : "object",
@@ -1232,7 +1232,7 @@
             "description" : "Current number of units in stock for this variant."
           }
         },
-        "required" : [ "barcode", "compareAtPrice", "costPrice", "fastShipping", "id", "path", "retailPrice", "size", "stock" ]
+        "required" : [ "compareAtPrice", "costPrice", "fastShipping", "id", "path", "retailPrice", "stock" ]
       },
       "OpenApiSupplierProductView" : {
         "type" : "object",
@@ -1360,7 +1360,7 @@
             }
           }
         },
-        "required" : [ "_id", "brand", "categoryId", "createdAt", "description", "discountRate", "hasPlusContents", "imgs", "isImported", "isLive", "isNew", "name", "options", "packageCreatedBy", "packageInfo", "productType", "source", "state", "storeTypes", "tags", "updatedAt", "variants" ]
+        "required" : [ "createdAt", "imgs", "isNew", "name", "options", "productType", "state", "storeTypes", "tags", "updatedAt", "variants" ]
       },
       "OpenApiSupplyItem" : {
         "type" : "object",
@@ -1471,7 +1471,7 @@
             "description" : "Time the supply order was last updated, in ISO 8601 format."
           }
         },
-        "required" : [ "carrier", "carrierCode", "createdAt", "currency", "id", "items", "number", "orderId", "paidAt", "paymentStatus", "status", "storeId", "totalAmount", "trackingNumber", "trackingUrl", "type", "updatedAt" ]
+        "required" : [ "createdAt", "id", "items", "paymentStatus", "status", "type", "updatedAt" ]
       },
       "OrderDetailSupplyRequestItemView" : {
         "type" : "object",
@@ -1513,7 +1513,7 @@
             "description" : "Display name of the brand."
           }
         },
-        "required" : [ "code", "name" ]
+        "required" : [ "name" ]
       },
       "ProductOption" : {
         "type" : "object",
@@ -1552,7 +1552,7 @@
             "description" : "Option value identifier. A variant's path contains the identifiers for its selected values."
           }
         },
-        "required" : [ "img", "name", "path" ]
+        "required" : [ "name", "path" ]
       },
       "ProductSize" : {
         "type" : "object",
@@ -1573,8 +1573,7 @@
             "type" : [ "number", "null" ],
             "description" : "Weight in kilograms."
           }
-        },
-        "required" : [ "hCm", "lCm", "wCm", "weightKg" ]
+        }
       },
       "SingleResponseBulkJobCreateResponse" : {
         "type" : "object",
@@ -1585,11 +1584,16 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "data" : {
-            "$ref" : "#/components/schemas/BulkJobCreateResponse",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/BulkJobCreateResponse",
+              "description" : "Payload returned by this operation."
+            }, {
+              "type" : "null"
+            } ],
             "description" : "Payload returned by this operation."
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -1597,7 +1601,7 @@
             "description" : "True when the request completed successfully."
           }
         },
-        "required" : [ "code", "data", "msg", "success" ]
+        "required" : [ "code", "success" ]
       },
       "SingleResponseOpenApiAccountResponse" : {
         "type" : "object",
@@ -1608,11 +1612,16 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "data" : {
-            "$ref" : "#/components/schemas/OpenApiAccountResponse",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/OpenApiAccountResponse",
+              "description" : "Payload returned by this operation."
+            }, {
+              "type" : "null"
+            } ],
             "description" : "Payload returned by this operation."
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -1620,7 +1629,7 @@
             "description" : "True when the request completed successfully."
           }
         },
-        "required" : [ "code", "data", "msg", "success" ]
+        "required" : [ "code", "success" ]
       },
       "SingleResponseOpenApiOrderView" : {
         "type" : "object",
@@ -1631,11 +1640,16 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "data" : {
-            "$ref" : "#/components/schemas/OpenApiOrderView",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/OpenApiOrderView",
+              "description" : "Payload returned by this operation."
+            }, {
+              "type" : "null"
+            } ],
             "description" : "Payload returned by this operation."
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -1643,7 +1657,7 @@
             "description" : "True when the request completed successfully."
           }
         },
-        "required" : [ "code", "data", "msg", "success" ]
+        "required" : [ "code", "success" ]
       },
       "SingleResponseOpenApiSupplierProductChangesResponse" : {
         "type" : "object",
@@ -1654,11 +1668,16 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "data" : {
-            "$ref" : "#/components/schemas/OpenApiSupplierProductChangesResponse",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/OpenApiSupplierProductChangesResponse",
+              "description" : "Payload returned by this operation."
+            }, {
+              "type" : "null"
+            } ],
             "description" : "Payload returned by this operation."
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -1666,7 +1685,7 @@
             "description" : "True when the request completed successfully."
           }
         },
-        "required" : [ "code", "data", "msg", "success" ]
+        "required" : [ "code", "success" ]
       },
       "SingleResponseOpenApiSupplierProductView" : {
         "type" : "object",
@@ -1677,11 +1696,16 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "data" : {
-            "$ref" : "#/components/schemas/OpenApiSupplierProductView",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/OpenApiSupplierProductView",
+              "description" : "Payload returned by this operation."
+            }, {
+              "type" : "null"
+            } ],
             "description" : "Payload returned by this operation."
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -1689,7 +1713,7 @@
             "description" : "True when the request completed successfully."
           }
         },
-        "required" : [ "code", "data", "msg", "success" ]
+        "required" : [ "code", "success" ]
       },
       "SingleResponseOpenApiSupplyOrderView" : {
         "type" : "object",
@@ -1700,11 +1724,16 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "data" : {
-            "$ref" : "#/components/schemas/OpenApiSupplyOrderView",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/OpenApiSupplyOrderView",
+              "description" : "Payload returned by this operation."
+            }, {
+              "type" : "null"
+            } ],
             "description" : "Payload returned by this operation."
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -1712,7 +1741,7 @@
             "description" : "True when the request completed successfully."
           }
         },
-        "required" : [ "code", "data", "msg", "success" ]
+        "required" : [ "code", "success" ]
       },
       "SingleResponseSupplyOrderEstimateResponse" : {
         "type" : "object",
@@ -1723,11 +1752,16 @@
             "description" : "OriginDrop result code. A successful request returns 0."
           },
           "data" : {
-            "$ref" : "#/components/schemas/SupplyOrderEstimateResponse",
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/SupplyOrderEstimateResponse",
+              "description" : "Payload returned by this operation."
+            }, {
+              "type" : "null"
+            } ],
             "description" : "Payload returned by this operation."
           },
           "msg" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "description" : "Human-readable message describing the result."
           },
           "success" : {
@@ -1735,7 +1769,7 @@
             "description" : "True when the request completed successfully."
           }
         },
-        "required" : [ "code", "data", "msg", "success" ]
+        "required" : [ "code", "success" ]
       },
       "SupplierProductPackageComponent" : {
         "type" : "object",
@@ -1793,7 +1827,7 @@
             "description" : "OriginDrop ID of the supplier providing this component."
           }
         },
-        "required" : [ "compareAtPrice", "costPrice", "fastShipping", "image", "optionValues", "productName", "quantity", "retailPrice", "sourceSupplierProductId", "sourceVariantId", "supplierId" ]
+        "required" : [ "compareAtPrice", "costPrice", "fastShipping", "optionValues", "productName", "quantity", "retailPrice", "sourceSupplierProductId", "sourceVariantId", "supplierId" ]
       },
       "SupplierProductPackageInfo" : {
         "type" : "object",
@@ -1817,7 +1851,7 @@
             }
           }
         },
-        "required" : [ "bundleKey", "components", "shippingOverrides" ]
+        "required" : [ "components", "shippingOverrides" ]
       },
       "SupplierProductPackageOptionValue" : {
         "type" : "object",
@@ -1903,7 +1937,7 @@
             "description" : "ID of the specific supplier variant being quoted."
           }
         },
-        "required" : [ "costPerUnit", "costSubtotal", "etaDays", "lineItemId", "quantity", "shippingFee", "shippingMethod", "supplierProductId", "supplierProductVariantId" ]
+        "required" : [ "costPerUnit", "costSubtotal", "quantity", "shippingFee", "supplierProductId", "supplierProductVariantId" ]
       },
       "SupplyOrderEstimateResponse" : {
         "type" : "object",
@@ -2024,8 +2058,7 @@
             },
             "description" : "Available translations keyed by language code."
           }
-        },
-        "required" : [ "oriData", "oriLocate" ]
+        }
       }
     },
     "securitySchemes" : {
