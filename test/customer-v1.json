@@ -34,7 +34,7 @@
     },
     "/openapi/v1/orders" : {
       "get" : {
-        "description" : "Lists saved marketplace orders for one store, newest records first, including after the store disconnects. Orders can appear even when no units remain to order. Use each order's id to estimate or place a supply order.",
+        "description" : "Lists saved marketplace orders for one store, newest records first, including after the store disconnects. itemRows shows the quantity in each state for each line. Both itemRows and supplyRequest reflect the supply order data saved with the order. Use the single-order endpoint for current supply order data. Use each order's id to estimate or place a supply order. A new Shopify order can take about 10 seconds to appear in OriginDrop.",
         "operationId" : "list_3",
         "parameters" : [ {
           "description" : "OriginDrop store ID. Use storeId from GET /openapi/v1/stores or the ID saved before disconnection.",
@@ -87,7 +87,7 @@
     },
     "/openapi/v1/orders/{id}" : {
       "get" : {
-        "description" : "Pass the OriginDrop id and storeId for your synced Shopify order. Saved orders remain available after the store disconnects.",
+        "description" : "Pass the OriginDrop id and storeId for your synced Shopify order. Item states and supplyRequest use the current supply orders for your account. Saved orders remain available after the store disconnects. A new Shopify order can take about 10 seconds to appear in OriginDrop. A lookup before sync completes can return 404.",
         "operationId" : "get_2",
         "parameters" : [ {
           "description" : "OriginDrop order ID from the orders list. Send the storeId from the same record.",
@@ -733,10 +733,6 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           },
-          "token" : {
-            "type" : "string",
-            "description" : "Unused by the customer Open API. Use indexOfPage on endpoints that support pagination."
-          },
           "totalSize" : {
             "type" : "integer",
             "format" : "int64",
@@ -766,10 +762,6 @@
           "success" : {
             "type" : "boolean",
             "description" : "True when the request completed successfully."
-          },
-          "token" : {
-            "type" : "string",
-            "description" : "Unused by the customer Open API. Use indexOfPage on endpoints that support pagination."
           },
           "totalSize" : {
             "type" : "integer",
@@ -801,10 +793,6 @@
             "type" : "boolean",
             "description" : "True when the request completed successfully."
           },
-          "token" : {
-            "type" : "string",
-            "description" : "Unused by the customer Open API. Use indexOfPage on endpoints that support pagination."
-          },
           "totalSize" : {
             "type" : "integer",
             "format" : "int64",
@@ -834,10 +822,6 @@
           "success" : {
             "type" : "boolean",
             "description" : "True when the request completed successfully."
-          },
-          "token" : {
-            "type" : "string",
-            "description" : "Unused by the customer Open API. Use indexOfPage on endpoints that support pagination."
           },
           "totalSize" : {
             "type" : "integer",
@@ -916,12 +900,75 @@
           }
         }
       },
+      "OpenApiOrderItemRow" : {
+        "type" : "object",
+        "properties" : {
+          "bucketQuantity" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Units of this order line in itemBucketStatus."
+          },
+          "externalProductId" : {
+            "type" : "string",
+            "description" : "Shopify product ID recorded on the order line, when available."
+          },
+          "externalVariantId" : {
+            "type" : "string",
+            "description" : "Shopify variant ID recorded on the order line, when available."
+          },
+          "itemBucketStatus" : {
+            "type" : "string",
+            "description" : "Processing state for the units in this row. PENDING and ORDERING distinguish pending units from units with a supply order in progress.",
+            "enum" : [ "PENDING", "ORDERING", "SHIPPED", "CANCELLED", "RETURNED" ]
+          },
+          "lineItemId" : {
+            "type" : "string",
+            "description" : "Original marketplace order line ID, also used in supplyRequest.items."
+          },
+          "originalQuantityOrdered" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Total units originally ordered on this line. Repeated across rows that share a lineItemId."
+          },
+          "productName" : {
+            "type" : "string",
+            "description" : "Product name recorded on the order line."
+          },
+          "rowId" : {
+            "type" : "string",
+            "description" : "Identifies this line and state within the order. Use lineItemId to group rows from the same original line."
+          },
+          "supplierProductId" : {
+            "type" : "string",
+            "description" : "Linked OriginDrop supplier product ID. A supply request requires both supplier IDs on the same line."
+          },
+          "supplierProductVariantId" : {
+            "type" : "string",
+            "description" : "Linked variant ID within the supplier product, when available."
+          },
+          "variantName" : {
+            "type" : "string",
+            "description" : "Variant name recorded on the order line."
+          }
+        }
+      },
       "OpenApiOrderView" : {
         "type" : "object",
         "properties" : {
+          "hasLinkedSupplierItems" : {
+            "type" : "boolean",
+            "description" : "True if any original line has both a supplier product ID and a supplier variant ID, even if all linked units have already been ordered."
+          },
           "id" : {
             "type" : "string",
             "description" : "OriginDrop order ID used to estimate or place a supply order."
+          },
+          "itemRows" : {
+            "type" : "array",
+            "description" : "Line items grouped by processing state. A partially processed line appears in several rows with the same lineItemId.",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiOrderItemRow"
+            }
           },
           "orderedAt" : {
             "type" : "string",
@@ -940,6 +987,10 @@
           "storeId" : {
             "type" : "string",
             "description" : "OriginDrop ID of the store that received the order. Pass it with the order ID when retrieving this order."
+          },
+          "supplyRequest" : {
+            "$ref" : "#/components/schemas/OrderDetailSupplyRequestView",
+            "description" : "Linked lines and remaining quantities to consider for an estimate. Null for a cancelled Shopify order or when no linked units remain. Estimates recheck availability. The order-based estimate and checkout endpoints take only the order ID."
           }
         }
       },
@@ -1336,6 +1387,32 @@
             "type" : "string",
             "format" : "date-time",
             "description" : "Time the supply order was last updated, in ISO 8601 format."
+          }
+        }
+      },
+      "OrderDetailSupplyRequestItemView" : {
+        "type" : "object",
+        "properties" : {
+          "lineItemId" : {
+            "type" : "string",
+            "description" : "Marketplace order line ID matching itemRows[].lineItemId."
+          },
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Units remaining on this line after accounting for existing supply orders, shipping, cancellations and returns."
+          }
+        }
+      },
+      "OrderDetailSupplyRequestView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "description" : "Linked order lines with units remaining to request.",
+            "items" : {
+              "$ref" : "#/components/schemas/OrderDetailSupplyRequestItemView"
+            }
           }
         }
       },
