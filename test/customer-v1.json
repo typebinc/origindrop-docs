@@ -1,7 +1,7 @@
 {
   "openapi" : "3.1.0",
   "info" : {
-    "description" : "Send your OriginDrop API key in the Authorization header as Bearer <apiKey>.\nAccess requires a paid annual PLUS or higher plan. Start with GET /openapi/v1/stores to find a storeId. Rate limits apply per account and endpoint (HTTP method and path pattern). Changing a path ID or query parameter uses the same limit. All limits listed for an endpoint apply together. If a request returns HTTP 429, wait the number of seconds in Retry-After before retrying.",
+    "description" : "Send your OriginDrop API key in the Authorization header as Bearer <apiKey>. Access requires a paid annual PLUS or higher plan. Start with GET /openapi/v1/stores to find a storeId. Rate limits apply per account and endpoint (HTTP method and path pattern). Changing a path ID or query parameter uses the same limit. All limits listed for an endpoint apply together. If a request returns HTTP 429, wait the number of seconds in Retry-After before retrying.",
     "title" : "OriginDrop Open API",
     "version" : "v1"
   },
@@ -11,7 +11,7 @@
   "paths" : {
     "/openapi/v1/account" : {
       "get" : {
-        "description" : "Returns the API key owner's account details and the balance available for supply order payments. Accounts without a recorded balance return zero USD.\n\n**Rate limits per account:** 2 requests per second and 100 requests per minute.",
+        "description" : "Returns the API key owner's account details and the balance available for supply order payments. Accounts without a recorded balance return zero USD.\n\n(Rate limits per account: 2 requests / second and 100 requests / minute.)",
         "operationId" : "getAccount",
         "responses" : {
           "200" : {
@@ -46,7 +46,7 @@
     },
     "/openapi/v1/orders" : {
       "get" : {
-        "description" : "Lists saved marketplace orders for one store, newest records first, including after the store disconnects. itemRows shows the quantity in each state for each line. Both itemRows and supplyRequest reflect the supply order data saved with the order. Use the single-order endpoint for current supply order data. Use each order's id to estimate or place a supply order. A new Shopify order can take about 10 seconds to appear in OriginDrop.\n\n**Rate limits per account:** 2 requests per second and 100 requests per minute.",
+        "description" : "Lists saved marketplace orders for one store, newest records first, including after the store disconnects. itemRows shows the quantity in each state for each line. Both itemRows and supplyRequest reflect the supply order data saved with the order. Use the single-order endpoint for current supply order data. Use each order's id to estimate or place a supply order. A new Shopify order can take about 10 seconds to appear in OriginDrop.\n\n(Rate limits per account: 2 requests / second and 100 requests / minute.)",
         "operationId" : "list_3",
         "parameters" : [ {
           "description" : "OriginDrop store ID. Use storeId from GET /openapi/v1/stores or the ID saved before disconnection.",
@@ -135,7 +135,7 @@
     },
     "/openapi/v1/orders/{id}" : {
       "get" : {
-        "description" : "Pass the OriginDrop id and storeId for your synced Shopify order. Item states and supplyRequest use the current supply orders for your account. Saved orders remain available after the store disconnects. A new Shopify order can take about 10 seconds to appear in OriginDrop. A lookup before sync completes can return 404.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Pass the OriginDrop id and storeId for your synced Shopify order. Item states and supplyRequest use the current supply orders for your account. Saved orders remain available after the store disconnects. A new Shopify order can take about 10 seconds to appear in OriginDrop. A lookup before sync completes can return 404.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "get_2",
         "parameters" : [ {
           "description" : "OriginDrop order ID from the orders list. Send the storeId from the same record.",
@@ -198,7 +198,7 @@
     },
     "/openapi/v1/orders/{orderId}/supply-orders" : {
       "post" : {
-        "description" : "Includes lines linked to a supplier product and variant, including existing Shopify products. Retry with the same OriginDrop orderId to resume payment or retrieve the completed supply order.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Includes lines linked to a supplier product and variant, including existing Shopify products. Retry with the same OriginDrop orderId to resume payment or retrieve the completed supply order.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "placeOrder",
         "parameters" : [ {
           "description" : "OriginDrop order ID from GET /openapi/v1/orders.",
@@ -242,7 +242,7 @@
     },
     "/openapi/v1/orders/{orderId}/supply-orders/estimate" : {
       "post" : {
-        "description" : "Pass the order's id from GET /openapi/v1/orders as orderId. Uses the saved destination and remaining quantities of lines linked to a supplier product and variant.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Pass the order's id from GET /openapi/v1/orders as orderId. Uses the saved destination and remaining quantities of lines linked to a supplier product and variant.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "estimateOrder",
         "parameters" : [ {
           "description" : "OriginDrop order ID from GET /openapi/v1/orders.",
@@ -286,7 +286,7 @@
     },
     "/openapi/v1/stores" : {
       "get" : {
-        "description" : "Returns stores currently connected to the API key owner. Use storeId to list orders or publish products to that store. The list is empty when no stores are connected.\n\n**Rate limits per account:** 2 requests per second and 100 requests per minute.",
+        "description" : "Returns stores currently connected to the API key owner. Use storeId to list orders or publish products to that store. The list is empty when no stores are connected.\n\n(Rate limits per account: 2 requests / second and 100 requests / minute.)",
         "operationId" : "list_2",
         "responses" : {
           "200" : {
@@ -321,7 +321,7 @@
     },
     "/openapi/v1/supplier-products" : {
       "get" : {
-        "description" : "Browse supplier products available for Shopify. The default page contains up to 10 active standard products. To include sold-out products, send states=ACTIVE,OUT_OF_STOCK.\n\n**Rate limits per account:** 2 requests per second and 100 requests per minute.",
+        "description" : "Browse supplier products available for Shopify. The default page contains up to 10 active standard products. To include sold-out products, send states=ACTIVE,OUT_OF_STOCK.\n\n(Rate limits per account: 2 requests / second and 100 requests / minute.)",
         "operationId" : "list_1",
         "parameters" : [ {
           "description" : "OriginDrop store ID from GET /openapi/v1/stores. Supply it to check whether products are imported or live in that store.",
@@ -457,7 +457,7 @@
     },
     "/openapi/v1/supplier-products/changes" : {
       "get" : {
-        "description" : "Returns visible products changed in [data.from, data.to), ordered by product ID. ADDED marks a newly published product. Prices and stocks are current at read time. Every response echoes the requested start in data.from. Use the server-generated data.to as from on the next call.\n\n**Rate limits per account:** 2 requests per second and 100 requests per minute.",
+        "description" : "Returns visible products changed in [data.from, data.to), ordered by product ID. ADDED marks a newly published product. Prices and stocks are current at read time. Every response echoes the requested start in data.from. Use the server-generated data.to as from on the next call.\n\n(Rate limits per account: 2 requests / second and 100 requests / minute.)",
         "operationId" : "changes",
         "parameters" : [ {
           "description" : "Inclusive ISO 8601 start within the last 30 days, up to millisecond precision",
@@ -505,7 +505,7 @@
     },
     "/openapi/v1/supplier-products/publish" : {
       "post" : {
-        "description" : "Use storeId from GET /openapi/v1/stores. Returns the bulk job ID and the number of products queued. Publication runs asynchronously.\n\n**Rate limits per account:** 1 request per second.",
+        "description" : "Use storeId from GET /openapi/v1/stores. Returns the bulk job ID and the number of products queued. Publication runs asynchronously.\n\n(Rate limits per account: 1 request / second.)",
         "operationId" : "publish",
         "requestBody" : {
           "content" : {
@@ -550,7 +550,7 @@
     },
     "/openapi/v1/supplier-products/{id}" : {
       "get" : {
-        "description" : "Retrieves a visible active or sold-out product, including its variants, prices and stock. An expired event or another account's seller package returns 404.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Retrieves a visible active or sold-out product, including its variants, prices and stock. An expired event or another account's seller package returns 404.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "get_1",
         "parameters" : [ {
           "description" : "OriginDrop supplier product ID from the catalog or change feed.",
@@ -602,7 +602,7 @@
     },
     "/openapi/v1/supply-orders" : {
       "get" : {
-        "description" : "Lists this account's supply orders across all channels, newest first. Drafts are excluded from both results and totalSize. Use orderId to find all supply orders linked to an OriginDrop order.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Lists this account's supply orders across all channels, newest first. Drafts are excluded from both results and totalSize. Use orderId to find all supply orders linked to an OriginDrop order.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "list",
         "parameters" : [ {
           "description" : "OriginDrop order ID",
@@ -703,7 +703,7 @@
         "tags" : [ "Open API Supply Orders" ]
       },
       "post" : {
-        "description" : "Use a new key for each purchase. After a timeout or balance top-up, retry with the same key. Changes to the items, shipping address or store return 409. Retries keep the original memo.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Use a new key for each purchase. After a timeout or balance top-up, retry with the same key. Changes to the items, shipping address or store return 409. Retries keep the original memo.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "placeDirect",
         "parameters" : [ {
           "description" : "Unique key for this purchase. Reuse it only when retrying the same purchase.",
@@ -759,7 +759,7 @@
     },
     "/openapi/v1/supply-orders/estimate" : {
       "post" : {
-        "description" : "Use the same items and shipping address as direct checkout. An estimate does not reserve inventory or prices.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Use the same items and shipping address as direct checkout. An estimate does not reserve inventory or prices.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "estimateDirect",
         "requestBody" : {
           "content" : {
@@ -804,7 +804,7 @@
     },
     "/openapi/v1/supply-orders/{supplyOrderId}" : {
       "get" : {
-        "description" : "Use the id returned by checkout to retrieve current status, tracking and the linked OriginDrop orderId.\n\n**Rate limits per account:** 5 requests per second and 100 requests per minute.",
+        "description" : "Use the id returned by checkout to retrieve current status, tracking and the linked OriginDrop orderId.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "get",
         "parameters" : [ {
           "description" : "OriginDrop supply order ID returned by checkout or the supply order list.",
