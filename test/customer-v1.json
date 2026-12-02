@@ -1,7 +1,7 @@
 {
   "openapi" : "3.1.0",
   "info" : {
-    "description" : "Send your OriginDrop API key in the Authorization header as Bearer <apiKey>. Access requires a paid annual PLUS or higher plan. Start with GET /openapi/v1/stores to find a storeId. Rate limits apply per account and endpoint (HTTP method and path pattern). Changing a path ID or query parameter uses the same limit. All limits listed for an endpoint apply together. If a request returns HTTP 429, wait the number of seconds in Retry-After before retrying.",
+    "description" : "Send your OriginDrop API key in the Authorization header as Bearer <apiKey>.\nAccess requires a paid annual PLUS or higher plan. Start with GET /openapi/v1/stores to find a storeId. Rate limits apply per account and endpoint (HTTP method and path pattern). Changing a path ID or query parameter uses the same limit. All limits listed for an endpoint apply together. If a request returns HTTP 429, wait the number of seconds in Retry-After before retrying.",
     "title" : "OriginDrop Open API",
     "version" : "v1"
   },
