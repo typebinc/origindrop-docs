@@ -703,7 +703,7 @@
         "tags" : [ "Open API Supply Orders" ]
       },
       "post" : {
-        "description" : "Use a new key for each purchase. After a timeout or balance top-up, retry with the same key. Changes to the items, shipping address or store return 409. Retries keep the original memo.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
+        "description" : "Use a new key for each purchase. After a timeout or balance top-up, retry with the same key. Changes to items, shipping address, store or localizedFields return 409. Retries keep the original memo.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "placeDirect",
         "parameters" : [ {
           "description" : "Unique key for this purchase. Reuse it only when retrying the same purchase.",
@@ -759,7 +759,7 @@
     },
     "/openapi/v1/supply-orders/estimate" : {
       "post" : {
-        "description" : "Use the same items and shipping address as direct checkout. An estimate does not reserve inventory or prices.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
+        "description" : "Use the same items and shipping address as direct checkout. Optional localizedFields do not affect the estimate. An estimate does not reserve inventory or prices.\n\n(Rate limits per account: 5 requests / second and 100 requests / minute.)",
         "operationId" : "estimateDirect",
         "requestBody" : {
           "content" : {
@@ -1082,12 +1082,16 @@
             "firstName" : "Alex",
             "lastName" : "Kim",
             "address1" : "123 Main St",
-            "city" : "Seattle",
-            "province" : "WA",
-            "countryCode" : "US",
-            "zip" : "98101",
-            "phone" : "+12065550100"
-          }
+            "city" : "São Paulo",
+            "province" : "SP",
+            "countryCode" : "BR",
+            "zip" : "01000-000",
+            "phone" : "+551155550100"
+          },
+          "localizedFields" : [ {
+            "title" : "CPF/CNPJ",
+            "value" : "000.000.000-00"
+          } ]
         },
         "properties" : {
           "items" : {
@@ -1098,6 +1102,13 @@
             },
             "maxItems" : 50,
             "minItems" : 0
+          },
+          "localizedFields" : {
+            "type" : [ "array", "null" ],
+            "description" : "Optional customs details for any destination. Use free text for title and value, or copy them from each entry in a Shopify order's localizedFields.",
+            "items" : {
+              "$ref" : "#/components/schemas/OpenApiLocalizedField"
+            }
           },
           "memo" : {
             "type" : "string",
@@ -1114,6 +1125,22 @@
           }
         },
         "required" : [ "items", "shippingAddress" ]
+      },
+      "OpenApiLocalizedField" : {
+        "type" : "object",
+        "properties" : {
+          "title" : {
+            "type" : "string",
+            "description" : "Label for the customs detail.",
+            "example" : "CPF/CNPJ"
+          },
+          "value" : {
+            "type" : "string",
+            "description" : "Value as supplied by the recipient.",
+            "example" : "000.000.000-00"
+          }
+        },
+        "required" : [ "title", "value" ]
       },
       "OpenApiOrderItemRow" : {
         "type" : "object",
@@ -2104,7 +2131,7 @@
           "countryCode" : {
             "type" : "string",
             "description" : "Two-letter country code for a supported delivery destination.",
-            "enum" : [ "AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AR", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW", "ZZ" ]
+            "enum" : [ "AE", "AT", "AU", "BE", "BG", "BR", "CA", "CH", "CL", "CO", "CY", "CZ", "DE", "DK", "EE", "EG", "ES", "FI", "FR", "GB", "GE", "GR", "HK", "HR", "HU", "IE", "IL", "IT", "JP", "LT", "LU", "LV", "MA", "MO", "MT", "MX", "NL", "NO", "NZ", "PL", "PT", "QA", "RO", "SA", "SE", "SG", "SI", "SK", "US", "ZA" ]
           },
           "firstName" : {
             "type" : "string",
