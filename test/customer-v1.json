@@ -505,7 +505,7 @@
     },
     "/openapi/v1/supplier-products/feed.json" : {
       "get" : {
-        "description" : "A UTF-8 JSON array of all Shopify STANDARD supplier products in ACTIVE or OUT_OF_STOCK state. Each item uses the public supplier product fields. The feed includes unchanged products. Generation starts daily at 16:00 KST (Asia/Seoul). Downloads return the latest completed JSON snapshot. Send its ETag in If-None-Match to skip an unchanged download.\n\n(Rate limits per account: 5 requests / minute and 10 requests / hour.)",
+        "description" : "Download the full supplier product catalog in UTF-8. It includes products in the ACTIVE or OUT_OF_STOCK state. Each download returns the latest completed snapshot. Changes appear after the daily refresh, which starts at 16:00 KST. Save the ETag from the response and send it in the If-None-Match header on your next request for the same format. If the snapshot is unchanged, the API returns HTTP 304 with no response body.\n\n(Rate limits per account: 5 requests / minute and 10 requests / hour.)",
         "operationId" : "downloadJsonFeed",
         "parameters" : [ {
           "in" : "header",
@@ -557,7 +557,7 @@
     },
     "/openapi/v1/supplier-products/feed.xml" : {
       "get" : {
-        "description" : "Each snapshot includes every supplier product with productType STANDARD and state ACTIVE or OUT_OF_STOCK, including products that have not changed since the previous snapshot. Generation starts daily at 16:00 KST (Asia/Seoul). Downloads return the latest completed snapshot. The UTF-8 document contains supplierProducts/product elements with the public product fields. Arrays contain item elements and null fields are omitted. Send the previous ETag in If-None-Match to skip an unchanged download.\n\n(Rate limits per account: 5 requests / minute and 10 requests / hour.)",
+        "description" : "Download the full supplier product catalog in UTF-8. It includes products in the ACTIVE or OUT_OF_STOCK state. Each download returns the latest completed snapshot. Changes appear after the daily refresh, which starts at 16:00 KST. Save the ETag from the response and send it in the If-None-Match header on your next request for the same format. If the snapshot is unchanged, the API returns HTTP 304 with no response body.\n\nThe XML root is `supplierProducts`, with one `product` element per product. Arrays use `item` elements. Fields with null values are omitted.\n\n(Rate limits per account: 5 requests / minute and 10 requests / hour.)",
         "operationId" : "downloadFeed",
         "parameters" : [ {
           "in" : "header",
