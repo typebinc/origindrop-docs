@@ -503,6 +503,107 @@
         "tags" : [ "Open API Supplier Products" ]
       }
     },
+    "/openapi/v1/supplier-products/feed.json" : {
+      "get" : {
+        "description" : "A UTF-8 JSON array of all Shopify STANDARD supplier products in ACTIVE or OUT_OF_STOCK state. Each item uses the public supplier product fields. The feed includes unchanged products. Generation starts daily at 16:00 KST (Asia/Seoul). Downloads return the latest completed JSON snapshot. Send its ETag in If-None-Match to skip an unchanged download.\n\n(Rate limits per account: 5 requests / minute and 10 requests / hour.)",
+        "operationId" : "downloadJsonFeed",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "If-None-Match",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OpenApiSupplierProductView"
+                  }
+                }
+              }
+            },
+            "description" : "Full supplier product catalog in JSON"
+          },
+          "304" : {
+            "description" : "The catalog is unchanged."
+          },
+          "404" : {
+            "description" : "No JSON catalog has been published yet."
+          },
+          "429" : {
+            "description" : "Too many requests.",
+            "headers" : {
+              "Retry-After" : {
+                "description" : "Number of seconds to wait before retrying.",
+                "schema" : {
+                  "type" : "integer",
+                  "format" : "int32"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Download the full supplier product JSON feed, refreshed daily",
+        "tags" : [ "Open API Supplier Products" ]
+      }
+    },
+    "/openapi/v1/supplier-products/feed.xml" : {
+      "get" : {
+        "description" : "Each snapshot includes every supplier product with productType STANDARD and state ACTIVE or OUT_OF_STOCK, including products that have not changed since the previous snapshot. Generation starts daily at 16:00 KST (Asia/Seoul). Downloads return the latest completed snapshot. The UTF-8 document contains supplierProducts/product elements with the public product fields. Arrays contain item elements and null fields are omitted. Send the previous ETag in If-None-Match to skip an unchanged download.\n\n(Rate limits per account: 5 requests / minute and 10 requests / hour.)",
+        "operationId" : "downloadFeed",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "If-None-Match",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/xml" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Full supplier product catalog in XML"
+          },
+          "304" : {
+            "description" : "The catalog is unchanged."
+          },
+          "404" : {
+            "description" : "No catalog has been published yet."
+          },
+          "429" : {
+            "description" : "Too many requests.",
+            "headers" : {
+              "Retry-After" : {
+                "description" : "Number of seconds to wait before retrying.",
+                "schema" : {
+                  "type" : "integer",
+                  "format" : "int32"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "openApiKey" : [ ]
+        } ],
+        "summary" : "Download the full supplier product XML feed, refreshed daily",
+        "tags" : [ "Open API Supplier Products" ]
+      }
+    },
     "/openapi/v1/supplier-products/publish" : {
       "post" : {
         "description" : "Use storeId from GET /openapi/v1/stores. Returns the bulk job ID and the number of products queued. Publication runs asynchronously.\n\n(Rate limits per account: 1 request / second.)",
@@ -1042,6 +1143,52 @@
       "NullableAmount" : {
         "type" : [ "number", "null" ]
       },
+      "OpenAPICategoryView" : {
+        "type" : [ "object", "null" ],
+        "properties" : {
+          "_id" : {
+            "type" : "string",
+            "description" : "OriginDrop category ID referenced by the product's categoryId."
+          },
+          "ancestorIds" : {
+            "type" : "array",
+            "description" : "OriginDrop IDs of ancestors, ordered from the root to the immediate parent.",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "available" : {
+            "type" : "boolean",
+            "description" : "Whether this category is active in the current catalog."
+          },
+          "fullName" : {
+            "type" : "string",
+            "description" : "Full category name including its ancestors."
+          },
+          "isLeaf" : {
+            "type" : "boolean",
+            "description" : "Whether this category has no children in the Shopify taxonomy."
+          },
+          "level" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Depth of the category, starting at zero for the root."
+          },
+          "name" : {
+            "type" : "string",
+            "description" : "Category name."
+          },
+          "parentId" : {
+            "type" : [ "string", "null" ],
+            "description" : "OriginDrop ID of the immediate parent, or null for a root category."
+          },
+          "shopifyId" : {
+            "type" : "string",
+            "description" : "Short Shopify taxonomy category code."
+          }
+        },
+        "required" : [ "_id", "ancestorIds", "available", "fullName", "isLeaf", "level", "name", "shopifyId" ]
+      },
       "OpenApiAccountResponse" : {
         "type" : [ "object", "null" ],
         "properties" : {
@@ -1425,6 +1572,11 @@
             "type" : [ "object", "null" ],
             "$ref" : "#/components/schemas/ProductBrand",
             "description" : "Brand associated with this product, when available."
+          },
+          "category" : {
+            "type" : [ "object", "null" ],
+            "$ref" : "#/components/schemas/OpenAPICategoryView",
+            "description" : "Current details of the assigned catalog category, when available."
           },
           "categoryId" : {
             "type" : [ "string", "null" ],
